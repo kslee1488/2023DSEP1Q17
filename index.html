@@ -8,10 +8,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter -->
+  <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- KaTeX for crisp LaTeX math rendering -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
@@ -23,7 +23,11 @@
 
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .katex .cjk_fallback {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     }
 
     /* Smooth scrollbar for solution panel */
@@ -82,23 +86,33 @@
           17
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+          <h1 data-i18n="headerTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
             3D Trigonometry: Pyramid $WXYZ$
           </h1>
-          <p class="text-xs text-slate-500">
+          <p data-i18n="headerSubtitle" class="text-xs text-slate-500">
             Interactive Geometry Proof &amp; Step-by-Step Solution
           </p>
         </div>
       </div>
 
-      <!-- Quick Final Answer Badges -->
+      <!-- Quick Final Answer Badges & Language Switcher -->
       <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
-        <span class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+        <span data-i18n="badgeA" class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
           (a) $\angle XWY \approx 51.5^\circ$
         </span>
-        <span class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+        <span data-i18n="badgeB" class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
           (b) No ($\angle ZMO \approx 42.9^\circ &lt; 45^\circ$)
         </span>
+
+        <!-- English / Traditional Chinese Toggle -->
+        <div role="group" aria-label="Language switcher" class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200 ml-1">
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-sm">
+            EN
+          </button>
+          <button id="lang-zh" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            繁體中文
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -115,25 +129,25 @@
         <!-- Viewport Toolbar -->
         <div class="px-3 sm:px-4 py-2.5 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button data-cam="figure3" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
+            <button data-cam="figure3" data-i18n="camFigure3" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
               Figure 3
             </button>
-            <button data-cam="top" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
+            <button data-cam="top" data-i18n="camTop" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
               Top ($\triangle WXY$)
             </button>
-            <button data-cam="side" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
+            <button data-cam="side" data-i18n="camSide" class="cam-btn px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition">
               Side (Along $XY$)
             </button>
-            <button id="btn-autorotate" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
+            <button id="btn-autorotate" data-i18n="btnAutoOrbit" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition">
               Auto-Orbit
             </button>
           </div>
 
           <div class="flex items-center gap-1.5">
-            <button id="toggle-circle" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 transition" title="Toggle Circumcircle">
+            <button id="toggle-circle" data-i18n="btnCircle" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 transition" title="Toggle Circumcircle">
               Circumcircle
             </button>
-            <button id="toggle-labels" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 transition" title="Toggle 3D Labels">
+            <button id="toggle-labels" data-i18n="btnLabels" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 transition" title="Toggle 3D Labels">
               Labels
             </button>
           </div>
@@ -163,7 +177,7 @@
 
           <!-- Bottom-Right Drag Hint & Zoom Buttons -->
           <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
-            <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-white/80 backdrop-blur text-[11px] text-slate-500 border border-slate-200/70 pointer-events-none">
+            <span data-i18n="dragHint" class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-white/80 backdrop-blur text-[11px] text-slate-500 border border-slate-200/70 pointer-events-none">
               Drag to orbit &bull; Scroll to zoom
             </span>
             <button id="zoom-in" aria-label="Zoom In" class="w-8 h-8 rounded-lg bg-white/90 border border-slate-200 text-slate-700 hover:bg-indigo-50 font-bold shadow-sm flex items-center justify-center">+</button>
@@ -175,14 +189,14 @@
         <div class="p-3 sm:p-4 bg-white border-t border-slate-200 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button id="btn-prev" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-40">
+              <button id="btn-prev" data-i18n="btnPrev" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-40">
                 &larr; Prev
               </button>
               <button id="btn-play" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
                 <span id="play-icon">&#9654;</span>
                 <span id="play-text">Play Animation</span>
               </button>
-              <button id="btn-next" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-40">
+              <button id="btn-next" data-i18n="btnNext" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition disabled:opacity-40">
                 Next &rarr;
               </button>
             </div>
@@ -195,24 +209,24 @@
           <div id="whatif-panel" class="rounded-xl bg-slate-50 border border-slate-200 p-3 transition-all">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-2">
-                <span class="text-xs font-semibold text-slate-700">
+                <span data-i18n="sliderLabel" class="text-xs font-semibold text-slate-700">
                   Interactive Explorer — Inclination $\angle ZWO$:
                 </span>
                 <span id="slider-zwo-val" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200"></span>
               </div>
               <div class="flex items-center gap-2">
                 <span id="slider-zmo-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full border"></span>
-                <button id="btn-reset-angle" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline">
+                <button id="btn-reset-angle" data-i18n="btnResetAngle" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 underline">
                   Reset $30^\circ$
                 </button>
               </div>
             </div>
             <input id="angle-slider" type="range" min="15" max="55" step="0.5" value="30" class="w-full cursor-pointer" />
             <div class="flex justify-between text-[11px] text-slate-500 mt-1">
-              <span>$15^\circ$ (Flatter)</span>
-              <span class="text-indigo-600 font-medium">Given: $30^\circ$</span>
-              <span class="text-rose-600 font-medium">Threshold: $\approx 31.9^\circ$</span>
-              <span>$55^\circ$ (Steeper)</span>
+              <span data-i18n="sliderMin">$15^\circ$ (Flatter)</span>
+              <span data-i18n="sliderGiven" class="text-indigo-600 font-medium">Given: $30^\circ$</span>
+              <span data-i18n="sliderThreshold" class="text-rose-600 font-medium">Threshold: $\approx 31.9^\circ$</span>
+              <span data-i18n="sliderMax">$55^\circ$ (Steeper)</span>
             </div>
           </div>
         </div>
@@ -221,10 +235,10 @@
       <!-- Problem Statement Reference Card (Collapsible on small screens) -->
       <details class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4" open>
         <summary class="text-xs font-bold uppercase tracking-wider text-slate-500 cursor-pointer select-none flex items-center justify-between">
-          <span>Original Problem Statement</span>
-          <span class="text-[11px] font-medium text-indigo-600">Toggle</span>
+          <span data-i18n="problemTitle">Original Problem Statement</span>
+          <span data-i18n="problemToggle" class="text-[11px] font-medium text-indigo-600">Toggle</span>
         </summary>
-        <div class="mt-3 text-sm text-slate-700 space-y-2 leading-relaxed">
+        <div data-i18n="problemBody" class="mt-3 text-sm text-slate-700 space-y-2 leading-relaxed">
           <p>
             <strong class="text-slate-900">(a)</strong> It is given that $WXY$ is a triangle, where $WX = 6\text{ cm}$, $XY = 5\text{ cm}$ and $\angle WYX = 70^\circ$. Find $\angle XWY$. <span class="text-slate-400 text-xs">(2 marks)</span>
           </p>
@@ -238,14 +252,14 @@
     <!-- RIGHT COLUMN: Clear Step-by-Step LaTeX Solution -->
     <section class="lg:col-span-5 flex flex-col gap-3">
       <div class="flex items-center justify-between px-1">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">
+        <h2 data-i18n="solutionHeading" class="text-sm font-bold uppercase tracking-wider text-slate-500">
           Step-by-Step Solution
         </h2>
-        <span class="text-xs text-slate-500">Click any step to sync 3D view</span>
+        <span data-i18n="solutionSyncHint" class="text-xs text-slate-500">Click any step to sync 3D view</span>
       </div>
 
       <!-- Step 1 Card -->
-      <article data-step="0" class="step-card cursor-pointer rounded-2xl bg-white border-2 border-indigo-500 shadow-sm p-4 sm:p-5 transition-all hover:shadow-md">
+      <article data-step="0" data-i18n="step0" class="step-card cursor-pointer rounded-2xl bg-white border-2 border-indigo-500 shadow-sm p-4 sm:p-5 transition-all hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
             Step 1 &bull; Part (a)
@@ -274,7 +288,7 @@
       </article>
 
       <!-- Step 2 Card -->
-      <article data-step="1" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
+      <article data-step="1" data-i18n="step1" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
             Step 2 &bull; Part (b)
@@ -308,7 +322,7 @@
       </article>
 
       <!-- Step 3 Card -->
-      <article data-step="2" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
+      <article data-step="2" data-i18n="step2" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
             Step 3 &bull; Part (b)
@@ -333,7 +347,7 @@
       </article>
 
       <!-- Step 4 Card -->
-      <article data-step="3" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
+      <article data-step="3" data-i18n="step3" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">
             Step 4 &bull; Part (b)
@@ -358,7 +372,7 @@
       </article>
 
       <!-- Step 5 Card -->
-      <article data-step="4" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
+      <article data-step="4" data-i18n="step4" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">
             Step 5 &bull; Conclusion
@@ -399,7 +413,7 @@
       </article>
 
       <!-- Step 6 Card: What-If Explorer -->
-      <article data-step="5" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
+      <article data-step="5" data-i18n="step5" class="step-card cursor-pointer rounded-2xl bg-white border border-slate-200 shadow-sm p-4 sm:p-5 transition-all hover:border-indigo-300 hover:shadow-md">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span class="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-lg">
             Step 6 &bull; Interactive Lab
@@ -465,6 +479,7 @@
 
       // Mutable interactive state
       const state = {
+        lang: 'en',
         step: 0,
         angleZWO_deg: 30,
         pyramidLift: 0,       // Smoothly animates 0 -> 1 between Step 1 (flat) and Step 2+ (3D)
@@ -474,6 +489,319 @@
         autoRotate: false,
         isPlaying: false,
         playTimer: null
+      };
+
+      // =========================================================================
+      // 1B. INTERNATIONALIZATION (ENGLISH / TRADITIONAL CHINESE)
+      // =========================================================================
+      const I18N = {
+        en: {
+          pageTitle: 'Question 17 — Pyramid WXYZ Interactive Solution',
+          headerTitle: '3D Trigonometry: Pyramid $WXYZ$',
+          headerSubtitle: 'Interactive Geometry Proof &amp; Step-by-Step Solution',
+          badgeA: '(a) $\\angle XWY \\approx 51.5^\\circ$',
+          badgeB: '(b) No ($\\angle ZMO \\approx 42.9^\\circ < 45^\\circ$)',
+          camFigure3: 'Figure 3',
+          camTop: 'Top ($\\triangle WXY$)',
+          camSide: 'Side (Along $XY$)',
+          btnAutoOrbit: 'Auto-Orbit',
+          btnCircle: 'Circumcircle',
+          btnLabels: 'Labels',
+          dragHint: 'Drag to orbit &bull; Scroll to zoom',
+          btnPrev: '&larr; Prev',
+          btnNext: 'Next &rarr;',
+          playText: 'Play Animation',
+          pauseText: 'Pause',
+          sliderLabel: 'Interactive Explorer — Inclination $\\angle ZWO$:',
+          btnResetAngle: 'Reset $30^\\circ$',
+          sliderMin: '$15^\\circ$ (Flatter)',
+          sliderGiven: 'Given: $30^\\circ$',
+          sliderThreshold: 'Threshold: $\\approx 31.9^\\circ$',
+          sliderMax: '$55^\\circ$ (Steeper)',
+          problemTitle: 'Original Problem Statement',
+          problemToggle: 'Toggle',
+          problemBody: `
+            <p><strong class="text-slate-900">(a)</strong> It is given that $WXY$ is a triangle, where $WX = 6\\text{ cm}$, $XY = 5\\text{ cm}$ and $\\angle WYX = 70^\\circ$. Find $\\angle XWY$. <span class="text-slate-400 text-xs">(2 marks)</span></p>
+            <p><strong class="text-slate-900">(b)</strong> Figure 3 shows the pyramid $WXYZ$, where $WZ = XZ = YZ$. The base of this pyramid is the triangle $WXY$ described in (a). It is given that the angle between $WZ$ and the triangle $WXY$ is $30^\\circ$. Does the angle between the triangles $WXY$ and $XYZ$ exceed $45^\\circ$? Explain your answer. <span class="text-slate-400 text-xs">(4 marks)</span></p>
+          `,
+          solutionHeading: 'Step-by-Step Solution',
+          solutionSyncHint: 'Click any step to sync 3D view',
+          ref45Label: '45^\\circ\\text{ ref}',
+          yesText: '\\text{Yes}',
+          noText: '\\text{No}',
+          stageTitles: [
+            'Stage 1: Part (a) — Base Triangle WXY',
+            'Stage 2: Part (b) — Pyramid WXYZ & Circumcenter O',
+            'Stage 3: Part (b) — Vertical Height ZO via 30° Inclination',
+            'Stage 4: Part (b) — Dihedral Angle ∠ZMO at Midpoint M',
+            'Stage 5: Conclusion — Side Profile (∠ZMO ≈ 42.9° < 45°)',
+            'Stage 6: Interactive Explorer — Drag ∠ZWO Slider!'
+          ],
+          step0: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">Step 1 &bull; Part (a)</span>
+              <span class="text-[11px] font-medium text-slate-400">2 marks</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Find $\\angle XWY$ using the Sine Formula</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>In $\\triangle WXY$, we are given $WX = 6\\text{ cm}$, $XY = 5\\text{ cm}$, and $\\angle WYX = 70^\\circ$. Applying the Sine Formula:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\frac{\\sin \\angle XWY}{XY} = \\frac{\\sin \\angle WYX}{WX}$$
+                $$\\frac{\\sin \\angle XWY}{5} = \\frac{\\sin 70^\\circ}{6}$$
+                $$\\sin \\angle XWY = \\frac{5\\sin 70^\\circ}{6} \\approx 0.783077$$
+              </div>
+              <p>Since $XY &lt; WX$, we must have $\\angle XWY &lt; \\angle WYX = 70^\\circ$, so $\\angle XWY$ is uniquely acute (the obtuse root $128.46^\\circ$ is rejected because $128.46^\\circ + 70^\\circ &gt; 180^\\circ$):</p>
+              <div class="bg-indigo-50/70 rounded-xl px-3 py-2 border border-indigo-100 font-semibold text-indigo-900">
+                $$\\angle XWY \\approx 51.543^\\circ \\approx 51.5^\\circ \\quad (\\text{corr. to } 3 \\text{ sig. fig.})$$
+              </div>
+            </div>
+          `,
+          step1: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Step 2 &bull; Part (b)</span>
+              <span class="text-[11px] font-medium text-slate-400">Circumcenter $O$</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Project $Z$ onto the base &amp; find circumradius $R$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>Let $O$ be the foot of the perpendicular from the apex $Z$ to the plane $WXY$ (so $ZO \\perp \\text{plane } WXY$).</p>
+              <p>Since $WZ = XZ = YZ$ and $ZO$ is common to the right-angled triangles $\\triangle ZOW$, $\\triangle ZOX$, and $\\triangle ZOY$:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\triangle ZOW \\cong \\triangle ZOX \\cong \\triangle ZOY \\quad (\\text{RHS})$$
+                $$\\implies OW = OX = OY = R$$
+              </div>
+              <p>Hence, $O$ is the <strong>circumcenter</strong> of $\\triangle WXY$ with circumradius $R$. Notice also that $\\angle WXY = 180^\\circ - 70^\\circ - 51.543^\\circ \\approx 58.457^\\circ$, so $\\triangle WXY$ is acute-angled and $O$ lies strictly <em>inside</em> $\\triangle WXY$.</p>
+              <p>By the extended Sine Formula in $\\triangle WXY$:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$2R = \\frac{WX}{\\sin \\angle WYX} = \\frac{6}{\\sin 70^\\circ} \\implies R = \\frac{3}{\\sin 70^\\circ} \\approx 3.1925\\text{ cm}$$
+              </div>
+            </div>
+          `,
+          step2: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">Step 3 &bull; Part (b)</span>
+              <span class="text-[11px] font-medium text-slate-400">Pyramid Height</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Find the vertical height $ZO$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>Since $WO$ is the orthogonal projection of $WZ$ onto the plane $WXY$, the angle between $WZ$ and the triangle $WXY$ is $\\angle ZWO = 30^\\circ$.</p>
+              <p>In right-angled $\\triangle ZOW$:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZWO = \\frac{ZO}{WO}$$
+                $$ZO = R \\tan 30^\\circ = \\frac{3}{\\sin 70^\\circ} \\cdot \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{\\sin 70^\\circ} \\approx 1.8432\\text{ cm}$$
+              </div>
+            </div>
+          `,
+          step3: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">Step 4 &bull; Part (b)</span>
+              <span class="text-[11px] font-medium text-slate-400">Dihedral Angle</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Identify the angle between $\\triangle WXY$ and $\\triangle XYZ$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>The line of intersection of planes $WXY$ and $XYZ$ is $XY$. Let $M$ be the midpoint of $XY$, so $XM = YM = \\dfrac{5}{2} = 2.5\\text{ cm}$.</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>In isosceles $\\triangle XYZ$ ($XZ = YZ$), the median satisfies $ZM \\perp XY$.</li>
+                <li>In isosceles $\\triangle OXY$ ($OX = OY = R$), the median satisfies $OM \\perp XY$.</li>
+              </ul>
+              <p>Because $O$ lies inside $\\triangle WXY$ (on the same side of $XY$ as $W$), the required angle between $\\triangle WXY$ and $\\triangle XYZ$ is $\\angle ZMO$.</p>
+            </div>
+          `,
+          step4: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">Step 5 &bull; Conclusion</span>
+              <span class="text-[11px] font-medium text-slate-400">Compare with $45^\\circ$</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Compute $OM$, find $\\angle ZMO$, and conclude</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>In right-angled $\\triangle OMX$, by Pythagoras' Theorem:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$OM = \\sqrt{OX^2 - XM^2} = \\sqrt{R^2 - 2.5^2}$$
+                $$OM = \\sqrt{(3.19253)^2 - 6.25} \\approx \\sqrt{3.94227} \\approx 1.9855\\text{ cm}$$
+              </div>
+              <p>Now, in right-angled $\\triangle ZOM$:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZMO = \\frac{ZO}{OM} \\approx \\frac{1.84321}{1.98551} \\approx 0.92833$$
+                $$\\angle ZMO \\approx 42.87^\\circ \\approx 42.9^\\circ$$
+              </div>
+              <div class="bg-rose-50 rounded-xl px-3.5 py-2.5 border border-rose-200 text-rose-900">
+                <p class="font-semibold">Since $42.9^\\circ &lt; 45^\\circ$ (equivalently $ZO &lt; OM$), the angle between the triangles $WXY$ and $XYZ$ does <u>not</u> exceed $45^\\circ$.</p>
+              </div>
+              <div class="mt-2 rounded-xl bg-violet-50/70 border border-violet-200/80 p-3 text-xs text-violet-900">
+                <strong class="block mb-1">Bonus Shortcut (Notice how $R$ cancels!):</strong>
+                By the inscribed angle theorem, $\\angle XOY = 2\\angle XWY$, so $\\angle XOM = \\angle XWY$ and $OM = R\\cos\\angle XWY$. Thus:
+                $$\\tan \\angle ZMO = \\frac{ZO}{OM} = \\frac{R\\tan 30^\\circ}{R\\cos \\angle XWY} = \\frac{\\tan 30^\\circ}{\\cos 51.543^\\circ} \\approx 0.9283 &lt; 1 = \\tan 45^\\circ$$
+              </div>
+            </div>
+          `,
+          step5: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-lg">Step 6 &bull; Interactive Lab</span>
+              <span class="text-[11px] font-medium text-slate-400">Dynamic Threshold</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">When <em>would</em> $\\angle ZMO$ exceed $45^\\circ$?</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>Drag the $\\angle ZWO$ slider under the 3D view! From $\\tan \\angle ZMO = \\dfrac{\\tan \\angle ZWO}{\\cos \\angle XWY}$, the dihedral angle crosses $45^\\circ$ precisely when:</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZWO &gt; \\cos \\angle XWY \\approx 0.62192 \\iff \\angle ZWO &gt; 31.88^\\circ$$
+              </div>
+              <p class="text-xs text-slate-500">Notice how close the problem's $30^\\circ$ is to the $31.88^\\circ$ tipping point — just $1.9^\\circ$ steeper and the answer flips to "Yes"!</p>
+            </div>
+          `
+        },
+
+        zh: {
+          pageTitle: '第 17 題 — 稜錐 WXYZ 互動立體題解',
+          headerTitle: '立體三角學：稜錐 $WXYZ$',
+          headerSubtitle: '互動立體幾何證明及詳細步驟題解',
+          badgeA: '(a) $\\angle XWY \\approx 51.5^\\circ$',
+          badgeB: '(b) 不會（$\\angle ZMO \\approx 42.9^\\circ < 45^\\circ$）',
+          camFigure3: '圖 3 視角',
+          camTop: '俯視 ($\\triangle WXY$)',
+          camSide: '側視 (沿 $XY$)',
+          btnAutoOrbit: '自動旋轉',
+          btnCircle: '外接圓',
+          btnLabels: '立體標籤',
+          dragHint: '拖曳旋轉 &bull; 滾輪縮放',
+          btnPrev: '&larr; 上一步',
+          btnNext: '下一步 &rarr;',
+          playText: '播放動畫',
+          pauseText: '暫停',
+          sliderLabel: '互動探索 — 傾角 $\\angle ZWO$：',
+          btnResetAngle: '重設 $30^\\circ$',
+          sliderMin: '$15^\\circ$（較平緩）',
+          sliderGiven: '題目已知：$30^\\circ$',
+          sliderThreshold: '臨界值：$\\approx 31.9^\\circ$',
+          sliderMax: '$55^\\circ$（較陡峭）',
+          problemTitle: '原題內容',
+          problemToggle: '展開 / 收起',
+          problemBody: `
+            <p><strong class="text-slate-900">(a)</strong> 已知 $WXY$ 為一三角形，其中 $WX = 6\\text{ cm}$、$XY = 5\\text{ cm}$ 及 $\\angle WYX = 70^\\circ$。求 $\\angle XWY$。<span class="text-slate-400 text-xs">（2 分）</span></p>
+            <p><strong class="text-slate-900">(b)</strong> 圖 3 所示為稜錐 $WXYZ$，其中 $WZ = XZ = YZ$。此稜錐的底為 (a) 中所述的三角形 $WXY$。已知 $WZ$ 與三角形 $WXY$ 之間的交角為 $30^\\circ$。三角形 $WXY$ 與 $XYZ$ 之間的交角會否超過 $45^\\circ$？試解釋你的答案。<span class="text-slate-400 text-xs">（4 分）</span></p>
+          `,
+          solutionHeading: '詳細解題步驟',
+          solutionSyncHint: '點擊任意步驟以同步 3D 視角',
+          ref45Label: '45^\\circ\\text{ 參考線}',
+          yesText: '\\text{會}',
+          noText: '\\text{不會}',
+          stageTitles: [
+            '階段 1：(a) 部 — 底面三角形 WXY',
+            '階段 2：(b) 部 — 稜錐 WXYZ 與外心 O',
+            '階段 3：(b) 部 — 利用 30° 傾角求垂直高度 ZO',
+            '階段 4：(b) 部 — 辨識中點 M 處的兩面角 ∠ZMO',
+            '階段 5：結論 — 側視剖面（∠ZMO ≈ 42.9° < 45°）',
+            '階段 6：互動實驗 — 拖動 ∠ZWO 滑桿探索臨界角！'
+          ],
+          step0: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">步驟 1 &bull; (a) 部</span>
+              <span class="text-[11px] font-medium text-slate-400">2 分</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">利用正弦公式求 $\\angle XWY$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>在 $\\triangle WXY$ 中，已知 $WX = 6\\text{ cm}$、$XY = 5\\text{ cm}$ 及 $\\angle WYX = 70^\\circ$。應用正弦公式：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\frac{\\sin \\angle XWY}{XY} = \\frac{\\sin \\angle WYX}{WX}$$
+                $$\\frac{\\sin \\angle XWY}{5} = \\frac{\\sin 70^\\circ}{6}$$
+                $$\\sin \\angle XWY = \\frac{5\\sin 70^\\circ}{6} \\approx 0.783077$$
+              </div>
+              <p>由於 $XY &lt; WX$，必有 $\\angle XWY &lt; \\angle WYX = 70^\\circ$，故 $\\angle XWY$ 必為銳角（鈍角解 $128.46^\\circ$ 因 $128.46^\\circ + 70^\\circ &gt; 180^\\circ$ 而捨去）：</p>
+              <div class="bg-indigo-50/70 rounded-xl px-3 py-2 border border-indigo-100 font-semibold text-indigo-900">
+                $$\\angle XWY \\approx 51.543^\\circ \\approx 51.5^\\circ \\quad (\\text{準確至三位有效數字})$$
+              </div>
+            </div>
+          `,
+          step1: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">步驟 2 &bull; (b) 部</span>
+              <span class="text-[11px] font-medium text-slate-400">外心 $O$</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">作頂點 $Z$ 至底面的投影並求外接圓半徑 $R$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>設 $O$ 為頂點 $Z$ 至平面 $WXY$ 的垂足（即 $ZO \\perp \\text{平面 } WXY$）。</p>
+              <p>由於 $WZ = XZ = YZ$，且 $ZO$ 為直角三角形 $\\triangle ZOW$、$\\triangle ZOX$ 及 $\\triangle ZOY$ 的公共邊：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\triangle ZOW \\cong \\triangle ZOX \\cong \\triangle ZOY \\quad (\\text{RHS})$$
+                $$\\implies OW = OX = OY = R$$
+              </div>
+              <p>因此，$O$ 為 $\\triangle WXY$ 的<strong>外心</strong>，其外接圓半徑為 $R$。另留意 $\\angle WXY = 180^\\circ - 70^\\circ - 51.543^\\circ \\approx 58.457^\\circ$，故 $\\triangle WXY$ 為銳角三角形，外心 $O$ 必位於 $\\triangle WXY$ <em>內部</em>。</p>
+              <p>在 $\\triangle WXY$ 中應用廣義正弦公式：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$2R = \\frac{WX}{\\sin \\angle WYX} = \\frac{6}{\\sin 70^\\circ} \\implies R = \\frac{3}{\\sin 70^\\circ} \\approx 3.1925\\text{ cm}$$
+              </div>
+            </div>
+          `,
+          step2: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">步驟 3 &bull; (b) 部</span>
+              <span class="text-[11px] font-medium text-slate-400">稜錐高度</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">求稜錐的垂直高度 $ZO$</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>由於 $WO$ 是 $WZ$ 在平面 $WXY$ 上的正交投影，因此 $WZ$ 與三角形 $WXY$ 之間的交角為 $\\angle ZWO = 30^\\circ$。</p>
+              <p>在直角三角形 $\\triangle ZOW$ 中：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZWO = \\frac{ZO}{WO}$$
+                $$ZO = R \\tan 30^\\circ = \\frac{3}{\\sin 70^\\circ} \\cdot \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{\\sin 70^\\circ} \\approx 1.8432\\text{ cm}$$
+              </div>
+            </div>
+          `,
+          step3: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">步驟 4 &bull; (b) 部</span>
+              <span class="text-[11px] font-medium text-slate-400">兩面角</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">找出 $\\triangle WXY$ 與 $\\triangle XYZ$ 之間的交角</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>平面 $WXY$ 與平面 $XYZ$ 的交線為 $XY$。設 $M$ 為 $XY$ 的中點，則 $XM = YM = \\dfrac{5}{2} = 2.5\\text{ cm}$。</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>在等腰 $\\triangle XYZ$（$XZ = YZ$）中，中線滿足 $ZM \\perp XY$。</li>
+                <li>在等腰 $\\triangle OXY$（$OX = OY = R$）中，中線滿足 $OM \\perp XY$。</li>
+              </ul>
+              <p>由於 $O$ 位於 $\\triangle WXY$ 內部（與 $W$ 在 $XY$ 的同一側），所求 $\\triangle WXY$ 與 $\\triangle XYZ$ 之間的交角即為 $\\angle ZMO$。</p>
+            </div>
+          `,
+          step4: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg">步驟 5 &bull; 結論</span>
+              <span class="text-[11px] font-medium text-slate-400">與 $45^\\circ$ 比較</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">計算 $OM$、求 $\\angle ZMO$ 並作結論</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>在直角三角形 $\\triangle OMX$ 中，由畢氏定理：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$OM = \\sqrt{OX^2 - XM^2} = \\sqrt{R^2 - 2.5^2}$$
+                $$OM = \\sqrt{(3.19253)^2 - 6.25} \\approx \\sqrt{3.94227} \\approx 1.9855\\text{ cm}$$
+              </div>
+              <p>在直角三角形 $\\triangle ZOM$ 中：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZMO = \\frac{ZO}{OM} \\approx \\frac{1.84321}{1.98551} \\approx 0.92833$$
+                $$\\angle ZMO \\approx 42.87^\\circ \\approx 42.9^\\circ$$
+              </div>
+              <div class="bg-rose-50 rounded-xl px-3.5 py-2.5 border border-rose-200 text-rose-900">
+                <p class="font-semibold">由於 $42.9^\\circ &lt; 45^\\circ$（等同 $ZO &lt; OM$），因此三角形 $WXY$ 與 $XYZ$ 之間的交角<u>不會</u>超過 $45^\\circ$。</p>
+              </div>
+              <div class="mt-2 rounded-xl bg-violet-50/70 border border-violet-200/80 p-3 text-xs text-violet-900">
+                <strong class="block mb-1">進階速解（留意 $R$ 會互相消去！）：</strong>
+                由圓心角兩倍於圓周角，得 $\\angle XOY = 2\\angle XWY$，故 $\\angle XOM = \\angle XWY$ 且 $OM = R\\cos\\angle XWY$。因此：
+                $$\\tan \\angle ZMO = \\frac{ZO}{OM} = \\frac{R\\tan 30^\\circ}{R\\cos \\angle XWY} = \\frac{\\tan 30^\\circ}{\\cos 51.543^\\circ} \\approx 0.9283 &lt; 1 = \\tan 45^\\circ$$
+              </div>
+            </div>
+          `,
+          step5: `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 bg-violet-50 px-2.5 py-1 rounded-lg">步驟 6 &bull; 互動實驗</span>
+              <span class="text-[11px] font-medium text-slate-400">動態臨界值</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">$\\angle ZMO$ 在什麼情況下<em>會</em>超過 $45^\\circ$？</h3>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+              <p>試拖動 3D 畫面下方的 $\\angle ZWO$ 滑桿！由 $\\tan \\angle ZMO = \\dfrac{\\tan \\angle ZWO}{\\cos \\angle XWY}$ 可知，該交角超過 $45^\\circ$ 的條件為：</p>
+              <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
+                $$\\tan \\angle ZWO &gt; \\cos \\angle XWY \\approx 0.62192 \\iff \\angle ZWO &gt; 31.88^\\circ$$
+              </div>
+              <p class="text-xs text-slate-500">留意題目給出的 $30^\\circ$ 非常接近 $31.88^\\circ$ 的臨界點 —— 只要再陡峭約 $1.9^\\circ$，答案便會反轉為「會」！</p>
+            </div>
+          `
+        }
       };
 
       // =========================================================================
@@ -1112,9 +1440,10 @@
         // Update slider pills
         const zwoEl = document.getElementById('slider-zwo-val');
         const zmoBadge = document.getElementById('slider-zmo-badge');
+        const t = I18N[state.lang];
         try {
           katex.render(`${zwo.toFixed(1).replace('.0', '')}^\\circ`, zwoEl, { throwOnError: false });
-          const cmpLatex = `\\angle ZMO \\approx ${zmo.toFixed(1)}^\\circ ${exceeds ? '> 45^\\circ \\; (\\text{Yes})' : '< 45^\\circ \\; (\\text{No})'}`;
+          const cmpLatex = `\\angle ZMO \\approx ${zmo.toFixed(1)}^\\circ ${exceeds ? `> 45^\\circ \\; (${t.yesText})` : `< 45^\\circ \\; (${t.noText})`}`;
           katex.render(cmpLatex, zmoBadge, { throwOnError: false });
         } catch (e) {
           zwoEl.textContent = zwo + '°';
@@ -1156,7 +1485,7 @@
         flyCameraTo(stage.cam);
 
         // Update stage banner
-        document.getElementById('stage-banner-title').textContent = stage.title;
+        document.getElementById('stage-banner-title').textContent = I18N[state.lang].stageTitles[state.step];
         document.getElementById('stage-dot').style.backgroundColor = stage.dotColor;
 
         // Update step cards styling
@@ -1195,7 +1524,7 @@
         container.innerHTML = '';
         STAGES.forEach((st, i) => {
           const btn = document.createElement('button');
-          btn.title = st.title;
+          btn.title = I18N[state.lang].stageTitles[i];
           btn.className = i === state.step
             ? 'h-2.5 w-7 rounded-full bg-indigo-600 transition-all'
             : 'h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-indigo-400 transition-all';
@@ -1214,7 +1543,7 @@
           state.playTimer = null;
         }
         document.getElementById('play-icon').innerHTML = '&#9654;';
-        document.getElementById('play-text').textContent = 'Play Animation';
+        document.getElementById('play-text').textContent = I18N[state.lang].playText;
       }
 
       function togglePlayback() {
@@ -1224,7 +1553,7 @@
         }
         state.isPlaying = true;
         document.getElementById('play-icon').innerHTML = '&#10074;&#10074;';
-        document.getElementById('play-text').textContent = 'Pause';
+        document.getElementById('play-text').textContent = I18N[state.lang].pauseText;
 
         if (state.step >= STAGES.length - 2) {
           setStep(0, true);
@@ -1248,6 +1577,61 @@
           btn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
           btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200');
         }
+      }
+
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        state.lang = lang;
+        const dict = I18N[lang];
+
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+        document.title = dict.pageTitle;
+
+        // Update segmented toggle styling
+        const btnEn = document.getElementById('lang-en');
+        const btnZh = document.getElementById('lang-zh');
+        const activeClasses = ['bg-white', 'text-indigo-700', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+
+        if (lang === 'en') {
+          btnEn.classList.add(...activeClasses);
+          btnEn.classList.remove(...inactiveClasses);
+          btnZh.classList.remove(...activeClasses);
+          btnZh.classList.add(...inactiveClasses);
+        } else {
+          btnZh.classList.add(...activeClasses);
+          btnZh.classList.remove(...inactiveClasses);
+          btnEn.classList.remove(...activeClasses);
+          btnEn.classList.add(...inactiveClasses);
+        }
+
+        // Update all static/template i18n elements and re-render KaTeX
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+            try {
+              if (typeof renderMathInElement === 'function') {
+                renderMathInElement(el, {
+                  delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false }
+                  ],
+                  throwOnError: false
+                });
+              }
+            } catch (err) {
+              console.error('KaTeX re-render error:', err);
+            }
+          }
+        });
+
+        // Update dynamic UI labels
+        document.getElementById('stage-banner-title').textContent = dict.stageTitles[state.step];
+        document.getElementById('play-text').textContent = state.isPlaying ? dict.pauseText : dict.playText;
+        setLabelLatex('ref45', dict.ref45Label);
+        renderProgressDots();
+        updateTelemetry();
       }
 
       // =========================================================================
@@ -1328,6 +1712,10 @@
       // 9. WIRE UP EVENTS & BOOTSTRAP ON WINDOW LOAD
       // =========================================================================
       function bindUIEvents() {
+        // Language switcher buttons
+        document.getElementById('lang-en').addEventListener('click', () => applyLanguage('en'));
+        document.getElementById('lang-zh').addEventListener('click', () => applyLanguage('zh'));
+
         // Step cards click -> sync 3D stage
         document.querySelectorAll('.step-card').forEach((card) => {
           card.addEventListener('click', () => {
